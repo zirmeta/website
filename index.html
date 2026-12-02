@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zirmeta Immobilien AG</title>
+<meta name="description" content="Erst die Substanz. Dann die Zahl. Zirmeta baut, bewertet, begutachtet und platziert Anlageimmobilien in der Schweiz.">
+<style>
+/* Schrift lokal ausliefern, keine Verbindung zu Dritten. Dateien in /fonts ablegen. */
+@font-face { font-family: "Jost"; src: url("fonts/Jost-Light.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Jost"; src: url("fonts/Jost-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
+:root {
+  --gruen: #17402E;     /* Hausfarbe, trägt die ganze linke Fläche */
+  --arve: #ECE6D8;      /* Schrift auf Grün, Ton von hellem Arvenholz */
+  --stein: #F4F1EA;     /* Grund der rechten Seite, kein Reinweiss */
+  --ink: #1B2A22;       /* Schrift, Grünschwarz */
+  --matt: #5C6A60;
+  --linie: #D9D2C3;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  font-family: "Jost", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 300; font-size: 17px; line-height: 1.6;
+  color: var(--ink); background: var(--stein);
+}
+a { color: var(--gruen); text-decoration: none; border-bottom: 1px solid var(--linie); }
+a:hover, a:focus { border-bottom-color: var(--gruen); }
+
+/* Zwei Flächen. Links das Grün, fest. Rechts der Text, beweglich. */
+.feld {
+  position: fixed; top: 0; left: 0; bottom: 0; width: 40%;
+  background: var(--gruen); color: var(--arve);
+  padding: 48px 56px; display: flex; flex-direction: column; overflow: hidden;
+}
+.feld a { color: var(--arve); border-bottom-color: rgba(236,230,216,.25); }
+.ringe { position: absolute; right: -230px; bottom: -250px; width: 720px; height: 720px;
+  fill: none; stroke: var(--arve); stroke-width: 1; opacity: .09; pointer-events: none; }
+.kopf { display: flex; justify-content: space-between; align-items: baseline; position: relative; }
+.marke { font-weight: 400; font-size: 14px; letter-spacing: .34em; border: 0 !important; }
+.sprache { font-size: 13px; letter-spacing: .08em; opacity: .7; }
+.sprache button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0 2px; }
+.sprache button[aria-pressed="true"] { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
+.claim { margin-top: auto; position: relative; }
+.claim h1 { white-space: pre-line; font-weight: 300; font-size: clamp(34px, 3.6vw, 52px); line-height: 1.12; letter-spacing: -.005em; }
+.claim p { margin-top: 22px; font-size: 17px; max-width: 24em; opacity: .85; }
+.leit { list-style: none; margin-top: 56px; position: relative; font-size: 15px; }
+.leit li { border-top: 1px solid rgba(236,230,216,.18); }
+.leit li:last-child { border-bottom: 1px solid rgba(236,230,216,.18); }
+.leit a { display: grid; grid-template-columns: 44px 1fr; padding: 9px 0; border: 0; opacity: .6; }
+.leit a.aktiv, .leit a:hover { opacity: 1; }
+
+/* Rechte Seite */
+main { margin-left: 40%; padding: 0 64px; max-width: calc(40% + 760px); }
+section { padding: 96px 0 72px; border-bottom: 1px solid var(--linie); }
+.nr { font-size: 13px; letter-spacing: .12em; color: var(--matt); }
+h2 { font-weight: 400; font-size: 32px; line-height: 1.2; color: var(--gruen); margin: 6px 0 28px; }
+h3 { font-weight: 400; font-size: 13px; letter-spacing: .12em; color: var(--matt); margin: 48px 0 14px; }
+.gross { font-size: 22px; line-height: 1.45; max-width: 30em; }
+.gross + .gross { margin-top: 14px; }
+.zeile { display: grid; grid-template-columns: 170px 1fr; gap: 0 24px; padding: 18px 0; border-top: 1px solid var(--linie); }
+.zeile:first-child { border-top: 0; padding-top: 0; }
+.zeile dt { font-weight: 400; }
+.zeile dd p + p { margin-top: 6px; }
+.klein { font-size: 14px; }
+ol.weise { list-style: none; counter-reset: w; }
+ol.weise li { counter-increment: w; display: grid; grid-template-columns: 40px 1fr; padding: 16px 0; border-top: 1px solid var(--linie); }
+ol.weise li:first-child { border-top: 0; padding-top: 0; }
+ol.weise li::before { content: counter(w, decimal-leading-zero); color: var(--matt); font-size: 13px; padding-top: 4px; }
+.person { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; padding: 14px 0; border-top: 1px solid var(--linie); }
+.person:first-of-type { border-top: 0; padding-top: 0; }
+.person b { font-weight: 400; }
+
+/* Fuss, ohne eigenes Kapitel */
+footer { padding: 56px 0 72px; font-size: 14px; color: var(--matt); }
+address { font-style: normal; color: var(--ink); font-size: 17px; }
+.hinweis { margin-top: 22px; max-width: 36em; }
+footer nav { margin-top: 28px; }
+footer nav a { margin-right: 22px; color: var(--matt); }
+details { margin-top: 18px; }
+summary { cursor: pointer; list-style: none; display: inline; }
+summary::-webkit-details-marker { display: none; }
+details[open] summary { color: var(--gruen); }
+.impressum { margin-top: 14px; max-width: 36em; }
+.impressum p + p { margin-top: 8px; }
+
+@media (max-width: 900px) {
+  .feld { position: relative; width: auto; min-height: min(92vh, 760px); padding: 32px 24px 40px; }
+  .ringe { right: -300px; bottom: -320px; }
+  .leit { margin-top: 40px; }
+  main { margin-left: 0; padding: 0 24px; max-width: none; }
+  section { padding: 64px 0 52px; }
+  h2 { font-size: 27px; }
+  .gross { font-size: 19px; }
+  .zeile, .person { grid-template-columns: 1fr; }
+  .zeile dt { margin-bottom: 4px; }
+}
+@media print {
+  .feld { position: static; width: auto; background: none; color: var(--ink); }
+  .feld a { color: var(--ink); }
+  .ringe, .sprache, .leit, footer nav { display: none; }
+  main { margin: 0; }
+  details > *:not(summary) { display: block; }
+}
+</style>
+</head>
+<body>
+
+<aside class="feld">
+  <svg class="ringe" viewBox="0 0 640 640" aria-hidden="true">
+<polyline points="338.2,319.1 338.2,320.4 338.0,321.7 337.7,322.9 337.1,324.1 336.4,325.3 335.6,326.3 334.7,327.3 333.8,328.2 332.8,329.1 331.8,329.9 330.7,330.7 329.5,331.4 328.3,332.0 327.1,332.5 325.7,332.9 324.4,333.1 323.0,333.2 321.6,333.2 320.2,333.1 318.9,333.0 317.5,332.7 316.2,332.4 314.9,332.0 313.5,331.6 312.3,331.0 311.0,330.4 309.9,329.6 308.8,328.7 307.9,327.7 307.2,326.5 306.6,325.3 306.3,324.1 306.0,322.8 306.0,321.6 306.0,320.3 306.1,319.1 306.2,317.9 306.4,316.7 306.6,315.5 306.9,314.3 307.3,313.1 307.8,312.0 308.4,310.8 309.2,309.8 310.1,308.8 311.1,307.9 312.3,307.2 313.5,306.5 314.7,306.0 316.1,305.5 317.4,305.1 318.8,304.9 320.2,304.6 321.6,304.5 323.0,304.6 324.4,304.7 325.8,305.0 327.2,305.4 328.4,306.0 329.6,306.7 330.7,307.5 331.7,308.4 332.6,309.3 333.4,310.2 334.2,311.2 335.0,312.2 335.8,313.2 336.5,314.3 337.1,315.4 337.6,316.6 338.0,317.8 338.2,319.1"/>
+<polyline points="357.2,318.2 356.9,320.8 356.2,323.4 355.3,325.9 354.1,328.2 352.8,330.5 351.4,332.7 349.8,334.8 348.1,336.9 346.2,338.8 344.2,340.5 342.0,342.1 339.6,343.5 337.0,344.6 334.3,345.5 331.6,346.2 328.8,346.6 326.0,346.9 323.2,347.0 320.4,347.0 317.5,346.9 314.7,346.6 311.8,346.2 309.0,345.5 306.2,344.5 303.6,343.2 301.2,341.6 299.0,339.8 297.2,337.7 295.7,335.4 294.6,333.0 293.6,330.5 292.9,328.0 292.4,325.6 292.0,323.1 291.6,320.7 291.4,318.2 291.3,315.7 291.3,313.2 291.6,310.7 292.2,308.1 293.1,305.7 294.4,303.3 295.9,301.1 297.7,299.1 299.7,297.2 301.9,295.5 304.2,294.0 306.6,292.6 309.2,291.3 311.8,290.3 314.5,289.4 317.4,288.7 320.3,288.3 323.2,288.2 326.1,288.5 329.0,289.0 331.7,289.8 334.3,290.9 336.8,292.2 339.1,293.6 341.3,295.1 343.5,296.6 345.6,298.2 347.7,299.9 349.7,301.6 351.6,303.6 353.3,305.7 354.8,307.9 356.0,310.3 356.8,312.9 357.2,315.5 357.2,318.2"/>
+<polyline points="375.8,317.3 375.2,321.2 374.3,325.1 373.2,328.9 371.8,332.6 370.2,336.2 368.2,339.7 366.0,343.0 363.3,346.2 360.3,349.0 357.0,351.6 353.5,353.8 349.7,355.8 345.7,357.4 341.7,358.8 337.6,360.0 333.4,361.0 329.2,361.8 324.8,362.4 320.3,362.8 315.8,362.8 311.3,362.3 306.8,361.4 302.5,359.9 298.5,357.9 294.9,355.5 291.6,352.6 288.8,349.4 286.3,346.1 284.2,342.7 282.3,339.2 280.6,335.7 279.0,332.2 277.6,328.6 276.3,324.9 275.4,321.2 274.7,317.3 274.5,313.4 274.7,309.4 275.5,305.5 276.8,301.7 278.5,298.0 280.6,294.5 283.1,291.2 285.8,288.1 288.8,285.2 292.0,282.4 295.4,279.9 299.1,277.6 303.0,275.6 307.1,273.9 311.4,272.7 315.9,272.0 320.3,271.9 324.8,272.1 329.2,272.8 333.4,273.8 337.5,275.1 341.4,276.5 345.3,278.1 349.1,279.7 352.9,281.5 356.6,283.4 360.3,285.6 363.8,288.1 367.1,290.9 369.9,294.1 372.3,297.5 374.1,301.3 375.3,305.2 375.9,309.2 376.1,313.3 375.8,317.3"/>
+<polyline points="394.9,316.4 394.5,321.7 393.8,327.0 392.6,332.2 390.9,337.4 388.6,342.3 385.8,347.0 382.4,351.4 378.6,355.5 374.3,359.2 369.8,362.6 365.0,365.7 360.1,368.5 355.0,371.1 349.7,373.6 344.2,375.8 338.5,377.6 332.5,379.1 326.4,380.0 320.2,380.2 313.9,379.6 307.8,378.3 302.0,376.2 296.6,373.5 291.6,370.2 287.0,366.6 282.8,362.7 279.0,358.7 275.3,354.6 271.9,350.5 268.6,346.2 265.6,341.7 262.8,337.1 260.4,332.2 258.6,327.1 257.4,321.8 256.9,316.4 257.1,311.0 257.9,305.6 259.3,300.3 261.2,295.2 263.6,290.2 266.3,285.4 269.4,280.8 272.9,276.3 276.8,272.1 281.1,268.2 285.9,264.7 291.1,261.8 296.7,259.5 302.5,257.8 308.5,256.8 314.5,256.3 320.5,256.4 326.4,256.8 332.2,257.4 337.9,258.3 343.5,259.3 349.2,260.4 354.9,261.8 360.6,263.5 366.2,265.7 371.5,268.4 376.5,271.6 381.0,275.5 384.9,279.8 388.1,284.6 390.6,289.7 392.5,294.9 393.7,300.3 394.5,305.7 394.9,311.1 394.9,316.4"/>
+<polyline points="415.8,315.5 415.5,322.3 414.6,329.1 412.8,335.8 410.2,342.2 406.9,348.4 403.0,354.2 398.6,359.6 393.8,364.8 388.8,369.8 383.4,374.5 377.8,379.1 371.9,383.4 365.6,387.4 358.8,391.0 351.5,393.9 343.9,396.1 336.0,397.3 328.0,397.5 320.0,396.7 312.3,394.9 304.9,392.4 297.9,389.3 291.3,385.8 285.0,381.9 279.0,377.9 273.3,373.7 267.7,369.4 262.3,364.8 257.2,359.8 252.5,354.4 248.4,348.7 244.9,342.5 242.3,336.0 240.5,329.3 239.6,322.4 239.4,315.5 239.8,308.6 240.8,301.8 242.4,295.0 244.5,288.3 247.0,281.8 250.2,275.4 254.1,269.3 258.7,263.6 264.0,258.4 270.1,253.8 276.7,250.0 283.7,247.0 291.0,244.7 298.4,243.0 305.9,241.8 313.3,241.0 320.6,240.4 328.0,240.0 335.4,239.8 342.9,239.8 350.6,240.3 358.2,241.3 365.9,243.0 373.2,245.5 380.2,248.9 386.6,253.1 392.4,258.0 397.4,263.5 401.7,269.5 405.2,275.7 408.2,282.1 410.7,288.6 412.7,295.2 414.3,301.9 415.3,308.7 415.8,315.5"/>
+<polyline points="437.4,314.6 436.6,323.0 434.8,331.2 432.2,339.1 428.9,346.9 425.0,354.3 420.7,361.6 416.1,368.7 411.1,375.6 405.6,382.5 399.5,389.0 392.8,395.2 385.3,400.8 377.1,405.5 368.2,409.2 358.8,411.8 349.1,413.1 339.3,413.3 329.6,412.5 320.2,410.8 311.1,408.5 302.3,405.7 293.7,402.6 285.4,399.2 277.2,395.6 269.2,391.6 261.4,387.1 254.0,382.1 247.1,376.4 240.9,370.0 235.5,363.1 231.1,355.6 227.5,347.8 224.8,339.7 222.8,331.4 221.6,323.0 221.0,314.6 221.0,306.1 221.7,297.6 223.2,289.1 225.5,280.8 228.9,272.7 233.3,265.0 238.8,257.9 245.3,251.5 252.6,245.8 260.5,241.0 268.7,236.9 277.1,233.4 285.6,230.4 294.2,227.7 302.8,225.2 311.5,222.9 320.4,220.9 329.6,219.3 339.0,218.3 348.6,218.2 358.3,219.1 367.7,221.0 376.8,224.1 385.4,228.3 393.3,233.4 400.5,239.1 407.0,245.5 412.9,252.2 418.2,259.2 422.9,266.5 427.2,274.0 430.8,281.7 433.8,289.7 435.9,297.9 437.2,306.2 437.4,314.6"/>
+<polyline points="457.7,313.7 456.5,323.5 454.6,333.1 452.2,342.6 449.2,352.1 445.8,361.4 441.9,370.8 437.2,380.0 431.7,389.0 425.0,397.5 417.2,405.2 408.3,412.0 398.4,417.6 387.7,421.9 376.5,424.9 365.1,426.6 353.6,427.3 342.3,427.1 331.2,426.3 320.3,425.1 309.5,423.5 298.8,421.5 288.3,419.1 277.8,416.0 267.5,412.2 257.7,407.5 248.4,401.8 239.8,395.3 232.1,387.9 225.3,379.9 219.4,371.3 214.3,362.4 209.9,353.1 206.3,343.6 203.3,333.8 201.1,323.9 199.8,313.7 199.6,303.4 200.6,293.1 203.0,283.0 206.9,273.3 212.1,264.1 218.5,255.6 225.9,247.9 234.1,240.9 242.6,234.6 251.4,228.8 260.4,223.4 269.4,218.2 278.7,213.2 288.3,208.5 298.3,204.2 308.8,200.5 319.8,197.7 331.2,196.0 342.8,195.7 354.3,196.7 365.6,199.1 376.5,202.6 386.8,207.3 396.5,212.7 405.6,218.8 414.2,225.4 422.2,232.4 429.7,239.9 436.6,247.8 442.8,256.2 448.1,265.0 452.3,274.3 455.4,284.0 457.3,293.8 458.1,303.8 457.7,313.7"/>
+<polyline points="478.7,312.8 478.6,324.2 477.9,335.6 476.6,347.2 474.5,358.8 471.3,370.4 466.7,381.8 460.6,392.7 453.0,402.8 443.8,411.9 433.2,419.7 421.6,426.1 409.3,431.2 396.7,435.1 383.8,438.0 371.0,440.1 358.2,441.6 345.5,442.7 332.8,443.2 320.0,443.3 307.2,442.5 294.4,440.9 281.7,438.2 269.3,434.3 257.5,429.2 246.4,423.0 236.0,415.8 226.5,407.8 217.7,399.0 209.6,389.8 202.3,380.1 195.6,369.9 189.6,359.3 184.6,348.2 180.8,336.7 178.4,324.9 177.7,312.8 178.6,300.8 181.4,289.0 185.8,277.6 191.6,266.9 198.4,256.8 206.0,247.4 214.0,238.5 222.3,230.0 230.9,221.8 239.7,213.8 249.0,205.9 258.8,198.4 269.4,191.5 280.9,185.4 293.1,180.4 306.0,176.9 319.3,174.9 332.8,174.4 346.3,175.5 359.5,177.8 372.3,181.3 384.6,185.6 396.6,190.7 408.0,196.5 419.0,202.8 429.5,209.9 439.3,217.7 448.3,226.3 456.2,235.6 463.0,245.7 468.4,256.3 472.5,267.4 475.4,278.7 477.3,290.0 478.3,301.4 478.7,312.8"/>
+<polyline points="505.0,311.9 506.5,325.3 506.9,339.1 505.7,352.9 502.6,366.6 497.6,379.8 490.5,392.4 481.5,403.9 470.8,414.1 458.9,423.1 446.2,430.8 432.9,437.5 419.3,443.2 405.6,448.3 391.8,452.8 377.9,456.8 363.7,460.1 349.2,462.7 334.4,464.2 319.4,464.5 304.5,463.4 289.7,460.8 275.3,456.8 261.5,451.6 248.2,445.2 235.6,437.9 223.6,429.8 212.2,421.0 201.3,411.6 191.1,401.5 181.9,390.5 173.7,378.8 167.0,366.3 162.0,353.1 159.1,339.5 158.2,325.7 159.2,311.9 162.1,298.4 166.4,285.4 171.7,273.0 177.8,261.0 184.3,249.4 191.1,238.0 198.3,226.8 206.0,215.7 214.5,204.8 223.9,194.4 234.6,184.6 246.5,175.9 259.5,168.5 273.6,162.7 288.4,158.6 303.6,156.1 319.0,155.1 334.4,155.5 349.6,157.0 364.5,159.4 379.2,162.6 393.6,166.8 407.6,171.8 421.1,177.9 433.9,185.0 445.8,193.3 456.6,202.8 466.2,213.2 474.4,224.4 481.3,236.2 487.0,248.3 491.9,260.7 496.0,273.2 499.6,285.9 502.6,298.8 505.0,311.9"/>
+<polyline points="536.7,311.0 538.0,326.8 536.9,342.6 533.4,358.2 527.4,373.2 519.2,387.3 509.2,400.3 497.8,412.2 485.5,423.0 472.5,432.9 459.1,442.0 445.4,450.5 431.4,458.5 416.9,465.8 401.8,472.3 386.0,477.8 369.8,481.9 353.0,484.6 336.0,485.6 319.0,484.9 302.1,482.8 285.5,479.2 269.3,474.5 253.5,468.9 238.1,462.3 223.2,454.9 208.6,446.5 194.8,437.1 181.9,426.4 170.4,414.5 160.6,401.4 152.7,387.3 147.1,372.4 143.7,357.0 142.4,341.5 142.9,326.1 144.7,311.0 147.5,296.3 150.9,281.9 154.8,267.6 159.1,253.5 164.0,239.4 169.7,225.3 176.7,211.4 185.2,198.0 195.3,185.4 207.1,173.9 220.6,163.8 235.4,155.4 251.2,148.6 267.7,143.4 284.6,139.7 301.7,137.2 318.8,135.9 336.0,135.6 353.1,136.3 370.2,138.1 387.0,141.2 403.4,145.7 419.2,151.7 434.1,159.2 448.0,168.2 460.6,178.4 472.0,189.6 482.2,201.4 491.5,213.8 500.0,226.4 508.0,239.4 515.5,252.7 522.4,266.4 528.5,280.7 533.4,295.6 536.7,311.0"/>
+<polyline points="566.9,310.1 565.4,327.9 561.2,345.3 554.7,362.0 546.3,377.9 536.4,392.9 525.6,407.0 514.0,420.4 501.9,433.2 489.2,445.4 475.7,457.1 461.4,468.0 446.1,477.9 429.7,486.5 412.4,493.6 394.3,499.0 375.6,502.7 356.7,504.7 337.6,505.1 318.6,504.2 299.7,502.2 280.9,499.2 262.2,495.1 243.7,489.8 225.6,483.3 208.2,475.2 191.7,465.3 176.7,453.8 163.5,440.5 152.5,425.8 143.8,410.0 137.3,393.5 132.8,376.7 129.9,359.8 128.2,343.1 127.3,326.5 127.0,310.1 127.2,293.7 128.1,277.1 129.8,260.4 133.0,243.6 137.8,226.9 144.7,210.6 153.7,195.2 165.0,180.8 178.2,167.8 193.0,156.3 209.1,146.3 226.2,137.8 243.9,130.6 262.0,124.6 280.5,119.7 299.3,116.0 318.3,113.5 337.6,112.4 356.9,113.0 376.0,115.5 394.7,119.8 412.6,126.1 429.6,133.9 445.5,143.2 460.4,153.5 474.4,164.5 487.7,176.1 500.4,188.1 512.8,200.6 524.7,213.7 535.9,227.5 546.1,242.4 554.7,258.2 561.3,274.9 565.5,292.3 566.9,310.1"/>
+<polyline points="589.5,309.2 585.7,328.5 580.0,347.1 572.9,365.1 564.8,382.5 555.8,399.4 546.0,415.8 535.3,431.8 523.3,447.1 509.9,461.6 495.0,475.0 478.7,487.0 460.9,497.4 442.0,506.1 422.3,513.0 402.0,518.3 381.3,522.2 360.3,524.9 339.2,526.5 317.9,527.0 296.3,526.2 274.8,523.9 253.3,519.8 232.4,513.6 212.5,505.1 194.0,494.4 177.3,481.4 162.8,466.7 150.4,450.6 140.2,433.6 131.7,416.2 124.5,398.6 118.4,381.0 112.9,363.3 107.9,345.6 103.6,327.6 100.3,309.2 98.3,290.4 98.2,271.3 100.4,252.1 105.1,233.1 112.5,214.8 122.4,197.4 134.5,181.2 148.5,166.3 164.0,152.8 180.6,140.4 198.1,129.2 216.3,119.1 235.3,110.2 255.0,102.5 275.3,96.4 296.3,92.1 317.7,89.8 339.2,89.7 360.5,91.9 381.3,96.0 401.4,102.0 420.7,109.3 439.2,117.7 457.1,126.8 474.6,136.5 491.8,146.8 508.7,157.8 525.2,169.9 540.9,183.1 555.3,197.8 567.9,214.0 578.1,231.6 585.4,250.3 589.7,269.8 591.0,289.5 589.5,309.2"/>
+<polyline points="608.5,308.3 605.4,329.0 601.3,349.3 596.0,369.3 589.5,389.1 581.5,408.5 571.8,427.4 560.1,445.4 546.4,462.3 530.7,477.8 513.2,491.8 494.4,504.1 474.4,514.9 453.6,524.4 432.2,532.6 410.2,539.7 387.7,545.7 364.5,550.4 340.8,553.6 316.6,554.8 292.4,553.6 268.3,549.8 245.1,543.2 223.1,533.7 202.8,521.8 184.4,507.7 168.0,492.2 153.3,475.7 140.1,458.7 128.0,441.4 116.6,423.9 105.8,406.1 95.6,388.0 86.3,369.2 78.3,349.6 72.1,329.3 68.3,308.3 67.3,286.9 69.3,265.6 74.2,244.5 81.9,224.2 91.9,204.7 104.0,186.2 117.6,168.8 132.6,152.3 148.7,136.8 166.0,122.3 184.5,109.0 204.3,97.2 225.3,87.2 247.5,79.3 270.4,73.8 293.9,70.7 317.4,69.9 340.8,71.3 363.7,74.3 386.2,78.7 408.1,83.9 429.8,89.9 451.4,96.6 472.9,104.1 494.2,112.7 515.2,122.8 535.3,134.7 553.9,148.6 570.5,164.7 584.4,182.7 595.4,202.3 603.2,223.0 608.1,244.4 610.3,265.9 610.3,287.3 608.5,308.3"/>
+<polyline points="632.8,307.4 632.1,330.0 629.7,352.6 625.2,375.1 618.5,397.1 609.1,418.5 597.3,438.8 583.2,458.0 567.1,475.7 549.4,492.2 530.3,507.4 510.3,521.5 489.3,534.6 467.4,546.7 444.4,557.6 420.3,567.1 395.2,574.7 369.1,579.8 342.4,581.9 315.6,580.9 289.2,576.6 263.8,569.2 239.8,559.0 217.4,546.7 196.6,532.9 177.2,518.0 158.9,502.6 141.4,486.9 124.4,470.7 108.0,453.9 92.3,436.3 77.7,417.6 64.8,397.6 54.2,376.3 46.4,354.0 41.6,330.9 40.1,307.4 41.7,283.9 46.0,260.7 52.7,238.1 61.5,216.1 72.0,194.8 84.0,174.2 97.7,154.4 113.1,135.6 130.2,118.0 149.3,102.0 170.3,88.0 192.9,76.3 216.9,67.0 241.7,60.3 266.9,55.9 292.3,53.5 317.4,52.6 342.4,52.7 367.3,53.7 392.2,55.4 417.2,58.0 442.5,61.7 467.9,67.1 493.0,74.6 517.2,84.5 539.9,97.3 560.5,112.7 578.5,130.5 593.5,150.4 605.6,171.7 614.9,193.9 621.8,216.6 626.7,239.4 630.1,262.1 632.1,284.8 632.8,307.4"/>
+<polyline points="663.8,306.5 663.5,331.5 660.3,356.3 654.1,380.7 645.1,404.4 633.7,427.1 620.1,448.8 604.8,469.6 588.2,489.4 570.2,508.5 551.0,526.8 530.4,544.2 508.1,560.3 484.1,574.7 458.3,586.9 430.9,596.1 402.3,601.9 373.2,604.2 344.0,602.8 315.4,598.2 287.8,590.9 261.5,581.5 236.3,570.7 212.2,559.0 188.7,546.6 165.8,533.7 143.3,520.0 121.4,505.3 100.2,489.1 80.4,471.3 62.6,451.6 47.3,430.0 35.0,406.9 25.9,382.6 20.1,357.5 17.2,332.0 17.0,306.5 19.1,281.1 23.3,256.0 29.3,231.2 37.3,206.8 47.5,183.0 60.0,160.1 75.0,138.3 92.7,118.2 112.9,100.1 135.3,84.4 159.4,71.1 184.7,60.2 210.7,51.4 237.1,44.2 263.5,38.2 290.0,33.2 316.8,28.8 344.0,25.3 371.8,22.9 400.1,22.2 428.9,23.7 457.5,28.0 485.5,35.6 512.1,46.5 536.8,60.6 559.1,77.6 578.7,96.9 595.7,117.9 610.3,140.0 622.8,162.8 633.5,186.0 642.8,209.4 650.7,233.1 657.1,257.2 661.5,281.7 663.8,306.5"/>
+<polyline points="694.1,305.6 692.0,332.7 687.0,359.3 679.5,385.5 669.9,411.0 658.7,435.9 645.9,460.4 631.6,484.4 615.5,507.8 597.4,530.4 576.9,551.7 553.7,571.0 528.0,587.7 500.0,601.1 470.1,611.0 439.1,617.0 407.6,619.5 376.3,618.8 345.6,615.5 315.7,610.4 286.7,604.0 258.2,596.8 230.2,588.8 202.3,579.9 174.7,569.8 147.6,558.1 121.3,544.2 96.5,528.0 73.8,509.2 53.7,488.1 36.5,464.9 22.4,440.2 11.3,414.2 2.9,387.6 -3.0,360.5 -6.7,333.1 -8.4,305.6 -7.8,278.0 -4.8,250.4 1.0,223.1 9.8,196.5 22.0,170.9 37.5,146.8 56.2,124.6 77.4,104.7 100.7,86.9 125.3,71.2 150.8,57.2 176.8,44.5 203.1,32.7 229.8,21.6 257.3,11.2 285.6,1.8 315.1,-6.0 345.6,-11.7 377.0,-14.4 408.6,-13.7 440.0,-9.1 470.4,-0.6 499.2,11.5 526.0,26.7 550.5,44.3 572.9,63.8 593.3,84.5 611.9,106.1 629.1,128.4 644.8,151.3 659.0,175.1 671.4,199.7 681.4,225.3 688.8,251.6 693.1,278.5 694.1,305.6"/>
+<polyline points="720.4,304.7 718.3,333.7 714.3,362.5 708.7,391.2 701.3,419.8 692.0,448.2 680.2,476.4 665.6,503.8 647.7,529.8 626.2,553.8 601.3,575.1 573.3,593.0 542.8,607.2 510.7,617.8 477.7,624.9 444.6,629.2 411.7,631.3 379.2,631.7 347.2,631.1 315.4,629.6 283.5,627.1 251.6,623.3 219.6,617.6 188.0,609.6 157.1,598.7 127.6,584.8 100.0,567.8 74.8,547.9 52.3,525.7 32.5,501.5 15.3,475.8 0.5,449.1 -12.2,421.5 -22.7,393.2 -30.9,364.2 -36.6,334.7 -39.3,304.7 -38.5,274.6 -33.8,244.7 -25.1,215.6 -12.6,187.8 3.4,161.6 22.3,137.2 43.3,114.7 65.7,93.8 89.0,74.2 113.0,55.5 137.5,37.3 163.0,19.8 189.6,3.0 217.9,-12.5 248.0,-26.0 279.8,-36.7 313.0,-44.0 347.2,-47.2 381.6,-46.1 415.5,-40.9 448.2,-31.9 479.5,-19.8 509.0,-5.2 536.9,11.3 563.3,29.2 588.3,48.2 612.0,68.3 634.2,89.7 654.8,112.4 673.2,136.7 689.0,162.4 701.7,189.5 711.2,217.6 717.3,246.4 720.2,275.6 720.4,304.7"/>
+<polyline points="751.1,303.8 752.4,335.3 751.7,367.2 748.4,399.4 741.9,431.6 731.6,463.2 717.0,493.6 697.9,522.1 674.5,547.8 647.4,570.4 617.3,589.5 585.2,605.2 551.9,618.0 518.3,628.3 484.5,636.8 450.9,644.0 417.2,650.1 383.2,655.3 348.8,659.0 313.8,660.9 278.4,660.2 242.9,656.5 208.0,649.3 174.0,638.5 141.7,624.1 111.3,606.6 83.1,586.5 57.2,564.2 33.3,540.2 11.4,514.7 -8.5,488.0 -26.3,460.0 -41.6,430.7 -54.0,400.2 -62.7,368.6 -67.3,336.3 -67.4,303.8 -63.0,271.6 -54.4,240.3 -42.2,210.3 -27.2,181.6 -10.2,154.3 8.2,128.2 27.4,102.9 47.5,78.1 68.6,53.6 91.2,29.6 115.7,6.6 142.7,-14.9 172.4,-34.0 204.6,-49.9 239.0,-61.9 275.1,-69.6 311.9,-72.8 348.8,-71.8 385.1,-67.1 420.5,-59.5 454.8,-49.4 487.9,-37.4 519.9,-23.9 550.9,-8.8 580.8,8.0 609.3,26.7 635.9,47.4 660.3,70.4 681.9,95.6 700.3,122.6 715.5,151.1 727.5,180.7 736.6,211.0 743.4,241.7 748.1,272.6 751.1,303.8"/>
+<polyline points="793.9,302.9 797.4,337.8 796.8,373.2 791.3,408.4 780.6,442.7 764.6,475.3 743.6,505.6 718.5,533.0 690.1,557.4 659.6,579.0 627.8,598.1 595.3,615.2 562.5,630.9 529.3,645.5 495.6,659.0 460.9,671.3 425.2,681.7 388.3,689.6 350.4,694.4 311.9,695.5 273.4,692.6 235.5,685.8 198.6,675.2 163.2,661.4 129.3,644.8 97.0,626.0 66.3,605.2 37.2,582.6 9.8,558.1 -15.4,531.6 -37.8,503.0 -56.9,472.5 -71.8,440.1 -82.1,406.4 -87.6,371.9 -88.4,337.2 -85.0,302.9 -78.1,269.4 -68.7,236.9 -57.6,205.3 -45.2,174.3 -31.9,143.7 -17.5,113.3 -1.4,82.9 16.9,53.0 38.1,24.1 62.9,-3.1 91.2,-27.6 123.1,-48.7 157.9,-65.7 195.0,-78.3 233.5,-86.7 272.6,-91.1 311.7,-92.1 350.4,-90.3 388.5,-86.2 426.1,-80.2 463.0,-72.2 499.2,-62.2 534.6,-49.8 568.7,-34.7 601.1,-16.8 631.2,4.1 658.6,27.7 683.1,53.7 704.5,81.5 723.3,110.7 739.6,140.8 754.0,171.7 766.8,203.3 777.9,235.6 787.1,268.8 793.9,302.9"/>
+<polyline points="840.5,302.0 840.4,340.1 834.2,377.9 822.2,414.5 804.8,449.2 783.2,481.5 758.3,511.4 731.3,539.1 702.9,564.9 673.6,589.2 643.7,612.4 612.8,634.5 580.6,655.6 546.8,674.9 511.0,692.1 473.3,706.2 433.9,716.7 393.3,723.2 352.0,725.5 310.7,723.7 269.8,718.3 229.7,709.7 190.4,698.3 152.2,684.6 115.0,668.6 78.9,650.2 44.5,629.2 12.3,605.3 -17.1,578.5 -42.7,548.8 -64.0,516.4 -80.4,482.0 -92.0,446.3 -99.0,409.9 -102.2,373.5 -102.3,337.5 -100.3,302.0 -96.8,266.9 -92.3,232.1 -86.6,197.1 -79.2,161.9 -69.5,126.5 -56.5,91.4 -39.4,57.3 -17.8,24.9 8.4,-4.8 38.9,-31.1 73.2,-53.5 110.2,-71.9 149.2,-86.4 189.2,-97.3 229.8,-105.2 270.5,-110.5 311.3,-113.6 352.0,-114.5 392.7,-113.1 433.2,-109.0 473.2,-101.7 512.2,-91.0 549.8,-76.7 585.4,-58.9 618.6,-37.9 649.3,-14.3 677.5,11.4 703.6,38.6 727.9,67.0 750.8,96.4 772.2,127.0 792.1,159.0 809.7,192.5 824.4,227.6 834.9,264.3 840.5,302.0"/>
+<polyline points="873.8,301.1 866.9,341.2 854.8,380.0 838.5,417.1 819.1,452.4 797.7,486.0 774.9,518.3 750.9,549.5 725.7,579.9 698.8,609.3 669.7,637.5 638.0,663.8 603.4,687.5 566.0,707.9 526.2,724.4 484.4,736.9 441.3,745.2 397.6,749.8 353.6,750.9 309.7,749.0 266.0,744.5 222.7,737.4 179.8,727.5 137.7,714.5 96.9,698.1 58.2,677.8 22.4,653.6 -9.7,625.5 -37.4,594.0 -60.4,559.9 -78.9,524.0 -93.3,487.2 -104.4,449.9 -113.0,412.7 -120.0,375.7 -125.8,338.5 -130.5,301.1 -133.5,263.0 -134.3,224.3 -131.6,185.0 -124.7,145.7 -112.5,107.0 -94.9,69.9 -71.8,35.2 -43.6,3.5 -11.3,-24.7 24.2,-49.4 62.0,-70.8 101.3,-89.1 141.6,-104.8 182.7,-118.2 224.4,-129.3 266.9,-137.8 310.0,-143.5 353.6,-145.8 397.2,-144.2 440.4,-138.6 482.6,-128.8 523.3,-115.1 562.1,-98.1 599.0,-78.5 634.2,-56.7 667.9,-33.3 700.4,-8.6 731.9,17.7 762.2,45.6 790.9,75.7 816.9,108.2 839.4,143.2 857.1,180.6 869.0,220.0 874.7,260.4 873.8,301.1"/>
+<polyline points="890.9,300.2 881.8,341.3 870.1,381.3 856.5,420.1 841.2,458.2 824.4,495.6 805.6,532.4 784.1,568.4 759.4,603.0 731.0,635.7 698.7,665.7 662.8,692.4 623.7,715.4 582.1,734.6 538.6,750.0 493.8,762.0 448.2,771.0 401.9,777.3 355.2,780.8 308.0,781.5 260.7,778.7 213.6,772.1 167.4,761.0 122.9,745.0 81.1,724.1 42.8,698.6 8.5,669.1 -21.6,636.6 -47.7,602.0 -70.4,566.3 -90.6,530.0 -108.9,493.4 -126.0,456.6 -142.1,419.2 -156.7,380.8 -169.2,341.2 -178.5,300.2 -183.5,258.1 -183.0,215.5 -176.5,173.0 -163.6,131.6 -144.8,92.0 -120.5,55.0 -91.9,20.7 -59.8,-10.7 -25.2,-39.4 11.3,-65.7 49.4,-89.7 89.0,-111.5 130.1,-130.8 172.8,-147.2 217.0,-160.2 262.5,-169.3 308.7,-173.9 355.2,-174.0 401.2,-169.7 446.4,-161.5 490.4,-150.2 533.1,-136.2 574.8,-120.4 615.8,-102.8 656.2,-83.6 695.9,-62.3 734.6,-38.6 771.5,-11.7 805.6,18.6 835.5,52.6 860.3,89.9 878.9,130.0 890.9,172.0 896.4,215.0 896.1,257.9 890.9,300.2"/>
+  </svg>
+  <div class="kopf">
+    <a class="marke" href="#">ZIRMETA</a>
+    <div class="sprache" role="group" aria-label="Sprache">
+      <button data-setlang="de" aria-pressed="true">DE</button> ·
+      <button data-setlang="fr" aria-pressed="false">FR</button> ·
+      <button data-setlang="it" aria-pressed="false">IT</button> ·
+      <button data-setlang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <div class="claim">
+    <h1 data-t="claim"></h1>
+    <p id="sub"></p>
+  </div>
+  <ol class="leit">
+    <li><a href="#sie"><span>01</span><span data-t="s1h"></span></a></li>
+    <li><a href="#arbeitsweise"><span>02</span><span data-t="s2h"></span></a></li>
+    <li><a href="#arbeitsgebiet"><span>03</span><span data-t="s3h"></span></a></li>
+    <li><a href="#wir"><span>04</span><span data-t="s4h"></span></a></li>
+  </ol>
+</aside>
+
+<main>
+  <section id="sie">
+    <div class="nr">01</div>
+    <h2 data-t="s1h"></h2>
+    <p class="gross" data-t="s1a"></p>
+    <p class="gross" data-t="s1b"></p>
+  </section>
+
+  <section id="arbeitsweise">
+    <div class="nr">02</div>
+    <h2 data-t="s2h"></h2>
+    <ol class="weise">
+      <li data-t="w1"></li>
+      <li data-t="w2"></li>
+      <li data-t="w3"></li>
+      <li data-t="w4"></li>
+      <li><span><span id="w5"></span><span class="pdf"> <a href="pdf/Zirmeta_Honorarordnung_Bewertung_Gutachten.pdf" data-t="w5L"></a></span></span></li>
+    </ol>
+  </section>
+
+  <section id="arbeitsgebiet">
+    <div class="nr">03</div>
+    <h2 data-t="s3h"></h2>
+    <dl>
+      <div class="zeile"><dt data-t="bewT"></dt><dd><p data-t="bewX"></p><p class="klein pdf"><a href="pdf/Zirmeta_Arbeitsprobe_Bewertung.pdf" data-t="probe"></a></p></dd></div>
+      <div class="zeile"><dt data-t="gutT"></dt><dd><p data-t="gutX"></p><p class="klein pdf"><a href="pdf/Zirmeta_Arbeitsprobe_Gutachten.pdf" data-t="probe"></a></p></dd></div>
+      <div class="zeile" id="platzierung"><dt data-t="plaT"></dt><dd><p data-t="plaX"></p><p data-t="plaY"></p></dd></div>
+      <div class="zeile"><dt data-t="bauT"></dt><dd><p data-t="bauX"></p></dd></div>
+    </dl>
+  </section>
+
+  <section id="wir">
+    <div class="nr">04</div>
+    <h2 data-t="s4h"></h2>
+    <p class="gross" data-t="s4a"></p>
+    <h3>04.01 <span data-t="s41h"></span></h3>
+    <div class="person"><b>Martin Zoller</b><span data-t="p1"></span></div>
+    <div class="person"><b>Géraldine Pascale Gantenbein</b><span data-t="p2"></span></div>
+    <div class="person"><b>Marc Victor Locher</b><span data-t="p3"></span></div>
+  </section>
+
+  <footer>
+    <address>
+      Zirmeta Immobilien AG<br>
+      Kantonsstrasse 14<br>
+      8807 Freienbach<br>
+      <a href="mailto:info@zirmeta.ch">info@zirmeta.ch</a><br>
+      <a href="tel:+41554107143">055 410 71 43</a>
+    </address>
+    <p class="hinweis" data-t="hinweis"></p>
+    <nav class="pdf">
+      <a href="pdf/Zirmeta_Honorarordnung_Bewertung_Gutachten.pdf" data-t="fHon"></a>
+      <a href="pdf/Zirmeta_AGB_Bewertung_Gutachten.pdf" data-t="fAgb"></a>
+    </nav>
+    <details>
+      <summary data-t="impT"></summary>
+      <div class="impressum">
+        <p>Zirmeta Immobilien AG · Kantonsstrasse 14 · 8807 Freienbach</p>
+        <p data-t="imp1"></p>
+        <p data-t="imp2"></p>
+        <p id="sroImp"></p>
+        <p data-t="imp3"></p>
+        <p data-t="host"></p>
+        <p data-t="imp4"></p>
+      </div>
+    </details>
+  </footer>
+</main>
+
+<script>
+/* Schalter für den Stand bei der SRO PolyReg.
+   false: Die Platzierung erscheint nirgends, auch nicht im Einleitungssatz.
+   true:  Am Tag der Aufnahmeverfügung setzen. Platzierung und SRO-Vermerk erscheinen. */
+var SRO_AUFGENOMMEN = false;
+
+/* Schalter für die PDF (Arbeitsproben, Honorarordnung, AGB).
+   false: Alle Links auf PDF sind ausgeblendet.
+   true:  Setzen, sobald die vier PDF im Ordner /pdf liegen. */
+var PDF_FREIGEGEBEN = false;
+
+var T = {
+de: {
+  claim: "Erst die Substanz.\nDann die Zahl.",
+  subNach: "Zirmeta baut, bewertet, begutachtet und platziert Anlageimmobilien in der Schweiz.",
+  subVor: "Zirmeta baut, bewertet und begutachtet Anlageimmobilien in der Schweiz.",
+  s1h: "Sie",
+  s1a: "Sie sind institutioneller Anleger, privater Eigentümer, Erbengemeinschaft, Entwickler oder Immobiliengesellschaft.",
+  s1b: "Sie kaufen, Sie verkaufen, oder Sie müssen wissen, was eine Liegenschaft wert ist.",
+  s2h: "Arbeitsweise",
+  w1: "Jedes Mandat beginnt mit der Prüfung der Substanz. Mieterspiegel, Grundbuch, Baurecht, Zustand. Erst dann folgt eine Zahl.",
+  w2: "In jedem Mandat arbeiten wir für eine Seite.",
+  w3: "Wir bewerten kein Objekt, an dessen Bau oder Verkauf wir beteiligt sind. Wir kaufen kein Objekt, das wir für einen Dritten platzieren.",
+  w4: "Berührt ein Mandat die Generalunternehmung, erfährt es der Auftraggeber vor dem Mandat, schriftlich.",
+  w5: "Bewertungen und Gutachten beginnen mit dem schriftlichen Auftrag. Verrechnet wird nach der",
+  w5Vor: "Bewertungen und Gutachten beginnen mit dem schriftlichen Auftrag. Verrechnet wird nach unserer Honorarordnung.",
+  w5L: "Honorarordnung.",
+  s3h: "Arbeitsgebiet",
+  bewT: "Bewertung",
+  bewX: "Verkehrswert von Anlageimmobilien und Entwicklungsprojekten nach den Swiss Valuation Standards. Für Eigentümer vor einem Entscheid, für Käufer als zweite Meinung, für Erbengemeinschaften als gemeinsame Grundlage.",
+  probe: "Arbeitsprobe, anonymisiert, PDF",
+  gutT: "Gutachten",
+  gutX: "Privatgutachten zu Verkehrswert, Mietwert, Baukosten und Ertragskraft. Für Parteien, Kanzleien und Gerichte.",
+  plaT: "Platzierung",
+  plaX: "Verkauf von Bestandesliegenschaften, Wohnüberbauungen und Entwicklungsgrundstücken an institutionelle Käufer. Käufermandate für institutionelle Anleger.",
+  plaY: "Objekte von CHF 10 bis 50 Millionen in der ganzen Schweiz.",
+  bauT: "Bauen",
+  bauX: "Planung und Ausführung von Bauten, Umbauten und Renovationen als Total- oder Generalunternehmerin.",
+  s4h: "Wir",
+  s4a: "Die Zirmeta Immobilien AG ist eine Generalunternehmung mit Sitz in Freienbach, im Handelsregister seit 2014. Sie führt zwei Bereiche, die Generalunternehmung und die Sparte Anlageimmobilien. Die Gesellschaft ist inhabergeführt.",
+  s41h: "Personen",
+  p1: "Verwaltungsrat und Geschäftsführer.",
+  p2: "Direktorin.",
+  p3: "Transaktionsmanager Anlageimmobilien.",
+  hinweis: "Die Zustellung von Unterlagen begründet kein Auftragsverhältnis. Unser Schweigen gilt nicht als Annahme. Ein Auftrag kommt erst mit einem schriftlichen Vertrag zustande, den beide Seiten unterzeichnet haben. Bis dahin schuldet keine Seite der anderen ein Honorar. Zugestellte Unterlagen verwenden wir nur, um zu prüfen, ob wir einen Auftrag übernehmen.",
+  fHon: "Honorarordnung Bewertung und Gutachten, PDF",
+  fAgb: "Allgemeine Geschäftsbedingungen Bewertung und Gutachten, PDF",
+  impT: "Impressum und Datenschutz",
+  imp1: "Handelsregister des Kantons Schwyz, CHE-345.439.084.",
+  imp2: "Verantwortlich für den Inhalt ist die Zirmeta Immobilien AG.",
+  sro: "Für die Platzierung ist die Gesellschaft der Selbstregulierungsorganisation PolyReg nach dem Geldwäschereigesetz angeschlossen.",
+  imp3: "Diese Seite setzt keine Cookies, nutzt keine Analysewerkzeuge und lädt keine Inhalte von Dritten. Angaben, die uns per E-Mail erreichen, verwenden wir nur für die Antwort.",
+  host: "Die Seite liegt bei GitHub in den USA. Der Anbieter verarbeitet die technisch nötigen Verbindungsdaten.",
+  imp4: "Texte und Unterlagen dieser Seite gehören der Zirmeta Immobilien AG."
+},
+fr: {
+  claim: "D'abord la substance.\nEnsuite le chiffre.",
+  subNach: "Zirmeta construit, évalue, expertise et place des immeubles de rendement en Suisse.",
+  subVor: "Zirmeta construit, évalue et expertise des immeubles de rendement en Suisse.",
+  s1h: "Vous",
+  s1a: "Vous êtes investisseur institutionnel, propriétaire privé, hoirie, promoteur ou société immobilière.",
+  s1b: "Vous achetez, vous vendez, ou vous devez savoir ce que vaut un immeuble.",
+  s2h: "Méthode",
+  w1: "Chaque mandat commence par l'examen de la substance. État locatif, registre foncier, droit de superficie, état du bâtiment. Le chiffre vient ensuite.",
+  w2: "Dans chaque mandat, nous agissons pour une seule partie.",
+  w3: "Nous n'évaluons aucun objet à la construction ou à la vente duquel nous participons. Nous n'achetons aucun objet que nous plaçons pour un tiers.",
+  w4: "Si un mandat touche l'entreprise générale, le mandant en est informé par écrit avant le mandat.",
+  w5: "Évaluations et expertises commencent avec le mandat écrit. Elles sont facturées selon le",
+  w5Vor: "Évaluations et expertises commencent avec le mandat écrit. Elles sont facturées selon notre barème d'honoraires.",
+  w5L: "barème d'honoraires.",
+  s3h: "Domaines",
+  bewT: "Évaluation",
+  bewX: "Valeur vénale d'immeubles de rendement et de projets de développement selon les Swiss Valuation Standards. Pour le propriétaire avant une décision, pour l'acquéreur comme second avis, pour une hoirie comme base commune.",
+  probe: "Exemple de travail, anonymisé, PDF en allemand",
+  gutT: "Expertise",
+  gutX: "Expertises privées sur la valeur vénale, la valeur locative, les coûts de construction et le rendement. Pour les parties, les études d'avocats et les tribunaux.",
+  plaT: "Placement",
+  plaX: "Vente d'immeubles existants, d'ensembles résidentiels et de terrains à bâtir à des acquéreurs institutionnels. Mandats d'achat pour investisseurs institutionnels.",
+  plaY: "Objets de CHF 10 à 50 millions dans toute la Suisse.",
+  bauT: "Construction",
+  bauX: "Planification et réalisation de constructions, transformations et rénovations en qualité d'entreprise totale ou générale.",
+  s4h: "Nous",
+  s4a: "Zirmeta Immobilien AG est une entreprise générale établie à Freienbach, inscrite au registre du commerce depuis 2014. Elle réunit deux activités, l'entreprise générale et le département immobilier de rendement. La société est dirigée par son propriétaire.",
+  s41h: "Personnes",
+  p1: "Administrateur et directeur général.",
+  p2: "Directrice.",
+  p3: "Gestionnaire de transactions, immobilier de rendement.",
+  hinweis: "L'envoi de documents ne crée aucun mandat. Notre silence ne vaut pas acceptation. Un mandat ne naît que d'un contrat écrit signé par les deux parties. Jusque-là, aucune partie ne doit d'honoraires à l'autre. Les documents reçus servent uniquement à examiner si nous acceptons un mandat.",
+  fHon: "Barème d'honoraires évaluation et expertise, PDF en allemand",
+  fAgb: "Conditions générales évaluation et expertise, PDF en allemand",
+  impT: "Mentions légales et protection des données",
+  imp1: "Registre du commerce du canton de Schwyz, CHE-345.439.084.",
+  imp2: "Responsable du contenu, Zirmeta Immobilien AG.",
+  sro: "Pour le placement, la société est affiliée à l'organisme d'autorégulation PolyReg selon la loi sur le blanchiment d'argent.",
+  imp3: "Ce site ne dépose aucun cookie, n'utilise aucun outil d'analyse et ne charge aucun contenu de tiers. Les informations reçues par courriel servent uniquement à la réponse.",
+  host: "Le site est hébergé par GitHub aux États-Unis. Le prestataire traite les données de connexion techniquement nécessaires.",
+  imp4: "Les textes et documents de ce site appartiennent à Zirmeta Immobilien AG."
+},
+en: {
+  claim: "First the substance.\nThen the number.",
+  subNach: "Zirmeta builds, values, reports on and places investment property in Switzerland.",
+  subVor: "Zirmeta builds, values and reports on investment property in Switzerland.",
+  s1h: "You",
+  s1a: "You are an institutional investor, a private owner, a community of heirs, a developer or a real estate company.",
+  s1b: "You are buying, you are selling, or you need to know what a property is worth.",
+  s2h: "Method",
+  w1: "Every mandate begins with the substance. Rent roll, land register, building rights, condition. The number comes after.",
+  w2: "In every mandate we act for one side only.",
+  w3: "We value no property we are building or selling. We buy no property we place for a third party.",
+  w4: "Where a mandate touches the general contracting business, the client is told in writing before the mandate.",
+  w5: "Valuations and expert reports begin with a written instruction. They are charged under the",
+  w5Vor: "Valuations and expert reports begin with a written instruction. They are charged under our fee schedule.",
+  w5L: "fee schedule.",
+  s3h: "Scope",
+  bewT: "Valuation",
+  bewX: "Market value of investment property and development projects under the Swiss Valuation Standards. For owners before a decision, for buyers as a second opinion, for heirs as a common basis.",
+  probe: "Sample, anonymised, PDF in German",
+  gutT: "Expert reports",
+  gutX: "Private expert reports on market value, rental value, construction cost and earning power. For parties, law firms and courts.",
+  plaT: "Placement",
+  plaX: "Sale of standing investments, residential developments and development land to institutional buyers. Buy-side mandates for institutional investors.",
+  plaY: "Assets of CHF 10 to 50 million throughout Switzerland.",
+  bauT: "Building",
+  bauX: "Planning and construction of new buildings, conversions and renovations as turnkey or general contractor.",
+  s4h: "Us",
+  s4a: "Zirmeta Immobilien AG is a general contractor based in Freienbach, on the commercial register since 2014. It runs two lines of business, general contracting and investment property. The company is owner-managed.",
+  s41h: "People",
+  p1: "Member of the board and managing director.",
+  p2: "Director.",
+  p3: "Transaction manager, investment property.",
+  hinweis: "Sending us documents does not create a mandate. Our silence is not acceptance. A mandate arises only from a written agreement signed by both sides. Until then, neither side owes the other a fee. Documents received are used only to decide whether we accept a mandate.",
+  fHon: "Fee schedule, valuation and expert reports, PDF in German",
+  fAgb: "General terms, valuation and expert reports, PDF in German",
+  impT: "Legal notice and data protection",
+  imp1: "Commercial register of the canton of Schwyz, CHE-345.439.084.",
+  imp2: "Responsible for content, Zirmeta Immobilien AG.",
+  sro: "For placement, the company is a member of the self-regulatory organisation PolyReg under the Anti-Money Laundering Act.",
+  imp3: "This site sets no cookies, uses no analytics and loads no third-party content. Information sent to us by e-mail is used only to reply.",
+  host: "The site is hosted by GitHub in the United States. The provider processes the connection data that is technically necessary.",
+  imp4: "Texts and documents on this site belong to Zirmeta Immobilien AG."
+},
+it: {
+  claim: "Prima la sostanza.\nPoi la cifra.",
+  subNach: "Zirmeta costruisce, stima e colloca immobili da reddito in Svizzera e redige perizie.",
+  subVor: "Zirmeta costruisce e stima immobili da reddito in Svizzera e redige perizie.",
+  s1h: "Voi",
+  s1a: "Siete un investitore istituzionale, un proprietario privato, una comunione ereditaria, un promotore o una società immobiliare.",
+  s1b: "Acquistate, vendete, oppure dovete sapere quanto vale un immobile.",
+  s2h: "Metodo",
+  w1: "Ogni mandato inizia con l'esame della sostanza. Stato locativo, registro fondiario, diritto di superficie, stato dell'edificio. Solo dopo viene la cifra.",
+  w2: "In ogni mandato agiamo per una sola parte.",
+  w3: "Non stimiamo alcun oggetto alla cui costruzione o vendita partecipiamo. Non acquistiamo alcun oggetto che collochiamo per conto di terzi.",
+  w4: "Se un mandato tocca l'impresa generale, il mandante ne è informato per iscritto prima del mandato.",
+  w5: "Stime e perizie iniziano con il mandato scritto. Sono fatturate secondo il",
+  w5Vor: "Stime e perizie iniziano con il mandato scritto. Sono fatturate secondo il nostro tariffario.",
+  w5L: "tariffario.",
+  s3h: "Ambiti",
+  bewT: "Stima",
+  bewX: "Valore venale di immobili da reddito e di progetti di sviluppo secondo gli Swiss Valuation Standards. Per il proprietario prima di una decisione, per l'acquirente come secondo parere, per una comunione ereditaria come base comune.",
+  probe: "Esempio di lavoro, anonimizzato, PDF in tedesco",
+  gutT: "Perizia",
+  gutX: "Perizie private su valore venale, valore locativo, costi di costruzione e redditività. Per le parti, gli studi legali e i tribunali.",
+  plaT: "Collocamento",
+  plaX: "Vendita di immobili esistenti, complessi residenziali e terreni edificabili ad acquirenti istituzionali. Mandati d'acquisto per investitori istituzionali.",
+  plaY: "Oggetti da CHF 10 a 50 milioni in tutta la Svizzera.",
+  bauT: "Costruzione",
+  bauX: "Progettazione e realizzazione di nuove costruzioni, trasformazioni e ristrutturazioni in qualità di impresa totale o generale.",
+  s4h: "Noi",
+  s4a: "Zirmeta Immobilien AG è un'impresa generale con sede a Freienbach, iscritta nel registro di commercio dal 2014. Riunisce due attività, l'impresa generale e il settore immobili da reddito. La società è gestita dal proprietario.",
+  s41h: "Persone",
+  p1: "Membro del consiglio d'amministrazione e direttore generale.",
+  p2: "Direttrice.",
+  p3: "Responsabile transazioni, immobili da reddito.",
+  hinweis: "L'invio di documenti non costituisce alcun mandato. Il nostro silenzio non vale accettazione. Un mandato nasce solo da un contratto scritto firmato da entrambe le parti. Fino ad allora nessuna parte deve onorari all'altra. I documenti ricevuti servono unicamente a valutare se assumiamo un mandato.",
+  fHon: "Tariffario stime e perizie, PDF in tedesco",
+  fAgb: "Condizioni generali stime e perizie, PDF in tedesco",
+  impT: "Note legali e protezione dei dati",
+  imp1: "Registro di commercio del Cantone di Svitto, CHE-345.439.084.",
+  imp2: "Responsabile del contenuto è Zirmeta Immobilien AG.",
+  sro: "Per il collocamento la società è affiliata all'organismo di autodisciplina PolyReg ai sensi della legge sul riciclaggio di denaro.",
+  imp3: "Questo sito non utilizza cookie né strumenti di analisi e non carica contenuti di terzi. Le informazioni che ci giungono per e-mail servono unicamente alla risposta.",
+  host: "Il sito è ospitato da GitHub negli Stati Uniti. Il fornitore tratta i dati di connessione tecnicamente necessari.",
+  imp4: "Testi e documenti di questo sito appartengono a Zirmeta Immobilien AG."
+}
+};
+
+function setLang(l) {
+  if (!T[l]) l = "de";
+  document.documentElement.lang = l;
+  var d = T[l];
+  document.querySelectorAll("[data-t]").forEach(function (el) {
+    var k = el.getAttribute("data-t");
+    if (d[k] !== undefined) el.textContent = d[k];
+  });
+  document.getElementById("sub").textContent = SRO_AUFGENOMMEN ? d.subNach : d.subVor;
+  document.getElementById("platzierung").hidden = !SRO_AUFGENOMMEN;
+  document.getElementById("w5").textContent = PDF_FREIGEGEBEN ? d.w5 : d.w5Vor;
+  document.querySelectorAll(".pdf").forEach(function (e) { e.hidden = !PDF_FREIGEGEBEN; });
+  var imp = document.getElementById("sroImp");
+  imp.textContent = SRO_AUFGENOMMEN ? d.sro : "";
+  imp.hidden = !SRO_AUFGENOMMEN;
+  document.querySelectorAll("[data-setlang]").forEach(function (b) {
+    b.setAttribute("aria-pressed", b.getAttribute("data-setlang") === l ? "true" : "false");
+  });
+  try { history.replaceState(null, "", "?lang=" + l + location.hash); } catch (e) {}
+}
+
+document.querySelectorAll("[data-setlang]").forEach(function (b) {
+  b.addEventListener("click", function () { setLang(b.getAttribute("data-setlang")); });
+});
+
+(function () {
+  var q = new URLSearchParams(location.search).get("lang");
+  var n = (navigator.language || "de").slice(0, 2).toLowerCase();
+  setLang(q || (T[n] ? n : "de"));
+})();
+
+/* Leitliste links zeigt, wo der Leser steht. */
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  var links = {};
+  document.querySelectorAll(".leit a").forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) {
+        Object.keys(links).forEach(function (k) { links[k].classList.toggle("aktiv", k === e.target.id); });
+      }
+    });
+  }, { rootMargin: "-15% 0px -80% 0px" });
+  document.querySelectorAll("main section").forEach(function (s) { io.observe(s); });
+})();
+</script>
+</body>
+</html>
