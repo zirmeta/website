@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zirmeta Immobilien AG</title>
-<meta name="description" content="Erst die Substanz. Dann die Zahl. Zirmeta baut, bewertet, begutachtet und platziert Anlageimmobilien in der Schweiz.">
+<meta name="description" content="Anlageimmobilien. Vom Bau her geprüft. Zirmeta baut, bewertet und begutachtet Anlageimmobilien in der Schweiz.">
 <style>
-/* Schrift lokal ausliefern, keine Verbindung zu Dritten. Dateien in /fonts ablegen. */
+/* Schrift lokal ausliefern, keine Verbindung zu Dritten. Dateien liegen im Hauptordner. */
 @font-face { font-family: "Jost"; src: url("Jost-Light.woff2") format("woff2"); font-weight: 300; font-display: swap; }
 @font-face { font-family: "Jost"; src: url("Jost-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 
@@ -38,9 +38,10 @@ a:hover, a:focus { border-bottom-color: var(--gruen); }
 .feld a { color: var(--arve); border-bottom-color: rgba(236,230,216,.25); }
 .ringe { position: absolute; right: -230px; bottom: -250px; width: 720px; height: 720px;
   fill: none; stroke: var(--arve); stroke-width: 1; opacity: .09; pointer-events: none; }
-.kopf { display: flex; justify-content: space-between; align-items: baseline; position: relative; }
+.kopf { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; position: relative; }
 .marke { font-weight: 400; font-size: 14px; letter-spacing: .34em; border: 0 !important; }
-.sprache { font-size: 13px; letter-spacing: .08em; opacity: .7; }
+.leitsatz { display: block; margin-top: 8px; font-size: 13px; letter-spacing: .04em; opacity: .8; }
+.sprache { font-size: 13px; letter-spacing: .08em; opacity: .7; white-space: nowrap; }
 .sprache button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0 2px; }
 .sprache button[aria-pressed="true"] { opacity: 1; text-decoration: underline; text-underline-offset: 4px; }
 .claim { margin-top: auto; position: relative; }
@@ -134,7 +135,10 @@ details[open] summary { color: var(--gruen); }
 <polyline points="890.9,300.2 881.8,341.3 870.1,381.3 856.5,420.1 841.2,458.2 824.4,495.6 805.6,532.4 784.1,568.4 759.4,603.0 731.0,635.7 698.7,665.7 662.8,692.4 623.7,715.4 582.1,734.6 538.6,750.0 493.8,762.0 448.2,771.0 401.9,777.3 355.2,780.8 308.0,781.5 260.7,778.7 213.6,772.1 167.4,761.0 122.9,745.0 81.1,724.1 42.8,698.6 8.5,669.1 -21.6,636.6 -47.7,602.0 -70.4,566.3 -90.6,530.0 -108.9,493.4 -126.0,456.6 -142.1,419.2 -156.7,380.8 -169.2,341.2 -178.5,300.2 -183.5,258.1 -183.0,215.5 -176.5,173.0 -163.6,131.6 -144.8,92.0 -120.5,55.0 -91.9,20.7 -59.8,-10.7 -25.2,-39.4 11.3,-65.7 49.4,-89.7 89.0,-111.5 130.1,-130.8 172.8,-147.2 217.0,-160.2 262.5,-169.3 308.7,-173.9 355.2,-174.0 401.2,-169.7 446.4,-161.5 490.4,-150.2 533.1,-136.2 574.8,-120.4 615.8,-102.8 656.2,-83.6 695.9,-62.3 734.6,-38.6 771.5,-11.7 805.6,18.6 835.5,52.6 860.3,89.9 878.9,130.0 890.9,172.0 896.4,215.0 896.1,257.9 890.9,300.2"/>
   </svg>
   <div class="kopf">
-    <a class="marke" href="#">ZIRMETA</a>
+    <div>
+      <a class="marke" href="#">ZIRMETA</a>
+      <span class="leitsatz" data-t="leitsatz"></span>
+    </div>
     <div class="sprache" role="group" aria-label="Sprache">
       <button data-setlang="de" aria-pressed="true">DE</button> ·
       <button data-setlang="fr" aria-pressed="false">FR</button> ·
@@ -190,7 +194,7 @@ details[open] summary { color: var(--gruen); }
     <h2 data-t="s4h"></h2>
     <p class="gross" data-t="s4a"></p>
     <h3>04.01 <span data-t="s41h"></span></h3>
-    <div class="person"><b>Martin Zoller</b><span data-t="p1"></span></div>
+    <div class="person"><b>Martin Markus Zoller</b><span data-t="p1"></span></div>
     <div class="person"><b>Géraldine Pascale Gantenbein</b><span data-t="p2"></span></div>
     <div class="person"><b>Marc Victor Locher</b><span data-t="p3"></span></div>
   </section>
@@ -236,6 +240,7 @@ var PDF_FREIGEGEBEN = false;
 
 var T = {
 de: {
+  leitsatz: "Anlageimmobilien. Vom Bau her geprüft.",
   claim: "Erst die Substanz.\nDann die Zahl.",
   subNach: "Zirmeta baut, bewertet, begutachtet und platziert Anlageimmobilien in der Schweiz.",
   subVor: "Zirmeta baut, bewertet und begutachtet Anlageimmobilien in der Schweiz.",
@@ -279,6 +284,7 @@ de: {
   imp4: "Texte und Unterlagen dieser Seite gehören der Zirmeta Immobilien AG."
 },
 fr: {
+  leitsatz: "Immeubles de rendement. Examinés depuis le chantier.",
   claim: "D'abord la substance.\nEnsuite le chiffre.",
   subNach: "Zirmeta construit, évalue, expertise et place des immeubles de rendement en Suisse.",
   subVor: "Zirmeta construit, évalue et expertise des immeubles de rendement en Suisse.",
@@ -322,6 +328,7 @@ fr: {
   imp4: "Les textes et documents de ce site appartiennent à Zirmeta Immobilien AG."
 },
 en: {
+  leitsatz: "Investment property. Examined by builders.",
   claim: "First the substance.\nThen the number.",
   subNach: "Zirmeta builds, values, reports on and places investment property in Switzerland.",
   subVor: "Zirmeta builds, values and reports on investment property in Switzerland.",
@@ -365,6 +372,7 @@ en: {
   imp4: "Texts and documents on this site belong to Zirmeta Immobilien AG."
 },
 it: {
+  leitsatz: "Immobili da reddito. Esaminati dal cantiere.",
   claim: "Prima la sostanza.\nPoi la cifra.",
   subNach: "Zirmeta costruisce, stima e colloca immobili da reddito in Svizzera e redige perizie.",
   subVor: "Zirmeta costruisce e stima immobili da reddito in Svizzera e redige perizie.",
